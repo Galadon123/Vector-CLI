@@ -4,7 +4,7 @@ import { shouldInferenceConfigCommandBeImmediate } from '../../utils/immediateCo
 export default {
   type: 'local-jsx',
   name: 'provider',
-  description: 'Set up and save a third-party provider profile for OpenClaude',
+  description: 'Set up and save a third-party provider profile for VECTOR-CLI',
   get immediate() {
     return shouldInferenceConfigCommandBeImmediate()
   },
