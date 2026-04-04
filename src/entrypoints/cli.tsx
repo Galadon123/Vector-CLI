@@ -134,6 +134,40 @@ async function main(): Promise<void> {
     return;
   }
 
+  // Fast-path for `config`: launch interactive config manager
+  if (args[0] === 'config') {
+    const { spawnSync } = await import('child_process')
+    const { existsSync } = await import('fs')
+    const { join, dirname } = await import('path')
+    const { fileURLToPath } = await import('url')
+    const __dirname = dirname(fileURLToPath(import.meta.url))
+    // Works both from bin/ (dev) and from compiled binary (dist/)
+    const candidates = [
+      join(__dirname, '..', 'scripts', 'config.sh'),
+      join(__dirname, 'scripts', 'config.sh'),
+      join(process.execPath, '..', 'scripts', 'config.sh'),
+    ]
+    const configScript = candidates.find(existsSync)
+    if (configScript) {
+      const result = spawnSync('bash', [configScript], { stdio: 'inherit' })
+      process.exit(result.status ?? 0)
+    } else {
+      // Inline fallback: guide user to set env vars manually
+      const shell = process.env.SHELL?.includes('zsh') ? '~/.zshrc' : '~/.bashrc'
+      console.log(`
+  Current config (from environment):
+    Provider:  ${process.env.CLAUDE_CODE_USE_GEMINI === '1' ? 'Gemini' : process.env.CLAUDE_CODE_USE_OPENAI === '1' ? 'OpenAI-compatible' : process.env.ANTHROPIC_API_KEY ? 'Anthropic' : 'none'}
+    Base URL:  ${process.env.OPENAI_BASE_URL ?? '(not set)'}
+    Model:     ${process.env.OPENAI_MODEL ?? process.env.ANTHROPIC_MODEL ?? '(not set)'}
+    API Key:   ${(process.env.OPENAI_API_KEY ?? process.env.ANTHROPIC_API_KEY ?? process.env.GEMINI_API_KEY ?? '(not set)').slice(0, 6)}****
+
+  To change, edit ${shell} and update the export lines, then run:
+    source ${shell}
+`)
+      process.exit(0)
+    }
+  }
+
   // --provider: set provider env vars early so saved-profile resolution,
   // validation, and the startup banner all see the intended provider/model.
   if (args.includes('--provider')) {
