@@ -30,10 +30,22 @@ jobs:
       - name: Build standalone binaries
         run: |
           mkdir -p dist-release
-          bun build --compile --target=bun-linux-x64    dist/cli.mjs --outfile dist-release/vector-cli-linux-x64
-          bun build --compile --target=bun-linux-arm64  dist/cli.mjs --outfile dist-release/vector-cli-linux-arm64
-          bun build --compile --target=bun-darwin-x64   dist/cli.mjs --outfile dist-release/vector-cli-macos-x64
-          bun build --compile --target=bun-darwin-arm64 dist/cli.mjs --outfile dist-release/vector-cli-macos-arm64
+          EXTERNALS=" \
+            --external @aws-sdk/client-bedrock \
+            --external @aws-sdk/client-sts \
+            --external @opentelemetry/exporter-metrics-otlp-grpc \
+            --external @opentelemetry/exporter-metrics-otlp-http \
+            --external @opentelemetry/exporter-metrics-otlp-proto \
+            --external @opentelemetry/exporter-prometheus \
+            --external @opentelemetry/exporter-logs-otlp-grpc \
+            --external @opentelemetry/exporter-logs-otlp-proto \
+            --external @opentelemetry/exporter-trace-otlp-http \
+            --external @opentelemetry/exporter-trace-otlp-proto"
+
+          bun build --compile --target=bun-linux-x64    $EXTERNALS dist/cli.mjs --outfile dist-release/vector-cli-linux-x64
+          bun build --compile --target=bun-linux-arm64  $EXTERNALS dist/cli.mjs --outfile dist-release/vector-cli-linux-arm64
+          bun build --compile --target=bun-darwin-x64   $EXTERNALS dist/cli.mjs --outfile dist-release/vector-cli-macos-x64
+          bun build --compile --target=bun-darwin-arm64 $EXTERNALS dist/cli.mjs --outfile dist-release/vector-cli-macos-arm64
 
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
