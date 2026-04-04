@@ -41,10 +41,11 @@ case "$OS" in
     exit 1 ;;
 esac
 
-# ── Fetch latest release version ─────────────────────────────────────
+# ── Fetch latest release version (no api.github.com needed) ──────────
 echo -e "  Fetching latest release..."
-VERSION=$(curl -fsSL "https://api.github.com/repos/$REPO/releases/latest" \
-  | grep '"tag_name"' | head -1 | sed 's/.*"tag_name": *"\([^"]*\)".*/\1/')
+VERSION=$(curl -fsSLI -o /dev/null -w '%{url_effective}' \
+  "https://github.com/$REPO/releases/latest" \
+  | sed 's/.*\/tag\///' | tr -d '[:space:]')
 
 if [ -z "$VERSION" ]; then
   echo -e "${RED}Could not fetch latest release.${NC}" >&2
