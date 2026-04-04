@@ -134,38 +134,11 @@ async function main(): Promise<void> {
     return;
   }
 
-  // Fast-path for `config`: launch interactive config manager
+  // Fast-path for `vector-cli config`: interactive config menu
   if (args[0] === 'config') {
-    const { spawnSync } = await import('child_process')
-    const { existsSync } = await import('fs')
-    const { join, dirname } = await import('path')
-    const { fileURLToPath } = await import('url')
-    const __dirname = dirname(fileURLToPath(import.meta.url))
-    // Works both from bin/ (dev) and from compiled binary (dist/)
-    const candidates = [
-      join(__dirname, '..', 'scripts', 'config.sh'),
-      join(__dirname, 'scripts', 'config.sh'),
-      join(process.execPath, '..', 'scripts', 'config.sh'),
-    ]
-    const configScript = candidates.find(existsSync)
-    if (configScript) {
-      const result = spawnSync('bash', [configScript], { stdio: 'inherit' })
-      process.exit(result.status ?? 0)
-    } else {
-      // Inline fallback: guide user to set env vars manually
-      const shell = process.env.SHELL?.includes('zsh') ? '~/.zshrc' : '~/.bashrc'
-      console.log(`
-  Current config (from environment):
-    Provider:  ${process.env.CLAUDE_CODE_USE_GEMINI === '1' ? 'Gemini' : process.env.CLAUDE_CODE_USE_OPENAI === '1' ? 'OpenAI-compatible' : process.env.ANTHROPIC_API_KEY ? 'Anthropic' : 'none'}
-    Base URL:  ${process.env.OPENAI_BASE_URL ?? '(not set)'}
-    Model:     ${process.env.OPENAI_MODEL ?? process.env.ANTHROPIC_MODEL ?? '(not set)'}
-    API Key:   ${(process.env.OPENAI_API_KEY ?? process.env.ANTHROPIC_API_KEY ?? process.env.GEMINI_API_KEY ?? '(not set)').slice(0, 6)}****
-
-  To change, edit ${shell} and update the export lines, then run:
-    source ${shell}
-`)
-      process.exit(0)
-    }
+    const { runConfigMenu } = await import('../utils/setupWizard.js')
+    await runConfigMenu()
+    process.exit(0)
   }
 
   // --provider: set provider env vars early so saved-profile resolution,
@@ -203,7 +176,16 @@ async function main(): Promise<void> {
     }
   }
 
-  validateProviderEnvOrExit()
+  // If no provider is configured, run the setup wizard inline.
+  // The wizard sets process.env directly so the CLI continues immediately.
+  if (getProviderValidationError()) {
+    const { runSetupWizard } = await import('../utils/setupWizard.js')
+    const ok = await runSetupWizard()
+    if (!ok) process.exit(1)
+    // Re-validate after wizard — exit with a helpful message if still missing
+    const err = getProviderValidationError()
+    if (err) { console.error(err); process.exit(1) }
+  }
 
   // Print the gradient startup screen before the Ink UI loads
   const { printStartupScreen } = await import('../components/StartupScreen.js')
