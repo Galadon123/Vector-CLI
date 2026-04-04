@@ -46,6 +46,7 @@ jobs:
           bun build --compile --target=bun-linux-arm64  $EXTERNALS dist/cli.mjs --outfile dist-release/vector-cli-linux-arm64
           bun build --compile --target=bun-darwin-x64   $EXTERNALS dist/cli.mjs --outfile dist-release/vector-cli-macos-x64
           bun build --compile --target=bun-darwin-arm64 $EXTERNALS dist/cli.mjs --outfile dist-release/vector-cli-macos-arm64
+          bun build --compile --target=bun-windows-x64  $EXTERNALS dist/cli.mjs --outfile dist-release/vector-cli-windows-x64.exe
 
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
@@ -55,6 +56,7 @@ jobs:
             dist-release/vector-cli-linux-arm64
             dist-release/vector-cli-macos-x64
             dist-release/vector-cli-macos-arm64
+            dist-release/vector-cli-windows-x64.exe
           generate_release_notes: true
           draft: false
           prerelease: false
