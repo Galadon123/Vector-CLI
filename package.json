@@ -9,6 +9,8 @@
   "files": [
     "bin/",
     "dist/cli.mjs",
+    "scripts/setup.sh",
+    "scripts/config.sh",
     "README.md"
   ],
   "scripts": {

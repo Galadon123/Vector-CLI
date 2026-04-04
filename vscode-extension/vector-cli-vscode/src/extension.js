@@ -912,7 +912,7 @@ function renderControlCenterHtml(status, options = {}) {
 </html>`;
 }
 
-class PukuCliControlCenterProvider {
+class VectorCliControlCenterProvider {
   constructor() {
     this.webviewView = null;
   }
@@ -1041,7 +1041,7 @@ class PukuCliControlCenterProvider {
  * @param {vscode.ExtensionContext} context
  */
 function activate(context) {
-  const provider = new PukuCliControlCenterProvider();
+  const provider = new VectorCliControlCenterProvider();
   const refreshProvider = () => {
     void provider.refresh();
   };
@@ -1113,7 +1113,7 @@ function deactivate() {}
 module.exports = {
   activate,
   deactivate,
-  PukuCliControlCenterProvider,
+  VectorCliControlCenterProvider,
   renderControlCenterHtml,
   resolveLaunchTargets,
 };

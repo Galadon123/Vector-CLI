@@ -93,9 +93,9 @@ test('renderControlCenterHtml shows explicit disabled and empty states when work
   assert.doesNotMatch(html, /id="openProfile"/);
 });
 
-test('PukuCliControlCenterProvider.getHtml supplies a nonce to the redesigned renderer', () => {
-  const { PukuCliControlCenterProvider } = loadExtension();
-  const provider = new PukuCliControlCenterProvider();
+test('VectorCliControlCenterProvider.getHtml supplies a nonce to the redesigned renderer', () => {
+  const { VectorCliControlCenterProvider } = loadExtension();
+  const provider = new VectorCliControlCenterProvider();
 
   assert.doesNotThrow(() => provider.getHtml(createStatus()));
 

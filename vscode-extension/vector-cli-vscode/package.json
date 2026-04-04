@@ -1,0 +1,129 @@
+{
+  "name": "vector-cli-vscode",
+  "displayName": "VECTOR-CLI",
+  "description": "Practical VS Code companion for VECTOR-CLI with project-aware launch behavior and a real Control Center.",
+  "version": "0.1.1",
+  "publisher": "devnull-bootloader",
+  "engines": {
+    "vscode": "^1.95.0"
+  },
+  "categories": [
+    "Themes",
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished",
+    "onCommand:vector-cli.start",
+    "onCommand:vector-cli.startInWorkspaceRoot",
+    "onCommand:vector-cli.openDocs",
+    "onCommand:vector-cli.openSetupDocs",
+    "onCommand:vector-cli.openWorkspaceProfile",
+    "onCommand:vector-cli.openControlCenter",
+    "onView:vector-cli.controlCenter"
+  ],
+  "main": "./src/extension.js",
+  "files": [
+    "README.md",
+    "media/**",
+    "src/extension.js",
+    "src/presentation.js",
+    "src/state.js",
+    "themes/**"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "vector-cli.start",
+        "title": "VECTOR-CLI: Launch in Terminal",
+        "category": "VECTOR-CLI"
+      },
+      {
+        "command": "vector-cli.startInWorkspaceRoot",
+        "title": "VECTOR-CLI: Launch in Workspace Root",
+        "category": "VECTOR-CLI"
+      },
+      {
+        "command": "vector-cli.openDocs",
+        "title": "VECTOR-CLI: Open Repository",
+        "category": "VECTOR-CLI"
+      },
+      {
+        "command": "vector-cli.openSetupDocs",
+        "title": "VECTOR-CLI: Open Setup Guide",
+        "category": "VECTOR-CLI"
+      },
+      {
+        "command": "vector-cli.openWorkspaceProfile",
+        "title": "VECTOR-CLI: Open Workspace Profile",
+        "category": "VECTOR-CLI"
+      },
+      {
+        "command": "vector-cli.openControlCenter",
+        "title": "VECTOR-CLI: Open Control Center",
+        "category": "VECTOR-CLI"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "vector-cli",
+          "title": "VECTOR-CLI",
+          "icon": "media/openclaude.svg"
+        }
+      ]
+    },
+    "views": {
+      "vector-cli": [
+        {
+          "id": "vector-cli.controlCenter",
+          "name": "Control Center",
+          "type": "webview"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "VECTOR-CLI",
+      "properties": {
+        "vector-cli.launchCommand": {
+          "type": "string",
+          "default": "vector-cli",
+          "description": "Command run in the integrated terminal when launching VECTOR-CLI."
+        },
+        "vector-cli.terminalName": {
+          "type": "string",
+          "default": "VECTOR-CLI",
+          "description": "Integrated terminal tab name for VECTOR-CLI sessions."
+        },
+        "vector-cli.useOpenAIShim": {
+          "type": "boolean",
+          "default": false,
+          "description": "Optionally set CLAUDE_CODE_USE_OPENAI=1 in launched VECTOR-CLI terminals."
+        }
+      }
+    },
+    "themes": [
+      {
+        "label": "VECTOR Terminal Black",
+        "uiTheme": "vs-dark",
+        "path": "./themes/VECTOR-Terminal-Black.json"
+      }
+    ]
+  },
+  "scripts": {
+    "test": "node --test ./src/*.test.js",
+    "lint": "node -e \"for (const file of require('node:fs').readdirSync('./src')) { if (file.endsWith('.js')) { require('node:child_process').execFileSync(process.execPath, ['--check', require('node:path').join('src', file)], { stdio: 'inherit' }); } }\"",
+    "package": "npx @vscode/vsce package --no-dependencies"
+  },
+  "keywords": [
+    "vector-cli",
+    "terminal",
+    "theme",
+    "cli",
+    "llm"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Gitlawb/openclaude"
+  },
+  "license": "MIT"
+}
