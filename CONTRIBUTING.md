@@ -1,8 +1,8 @@
-# Contributing to VECTOR-CLI
+# Contributing to MINIONS-CLI
 
 Thanks for contributing.
 
-VECTOR-CLI is a fast-moving open-source coding-agent CLI with support for multiple providers, local backends, MCP, and a terminal-first workflow. The best contributions here are focused, well-tested, and easy to review.
+MINIONS-CLI is a fast-moving open-source coding-agent CLI with support for multiple providers, local backends, MCP, and a terminal-first workflow. The best contributions here are focused, well-tested, and easy to review.
 
 ## Before You Start
 
@@ -98,7 +98,7 @@ If the PR changes provider behavior, mention which provider path was tested.
 
 ## Provider Changes
 
-VECTOR-CLI supports multiple provider paths. If you change provider logic:
+MINIONS-CLI supports multiple provider paths. If you change provider logic:
 
 - be explicit about which providers are affected
 - avoid breaking third-party providers while fixing first-party behavior

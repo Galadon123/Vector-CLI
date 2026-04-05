@@ -1,4 +1,4 @@
-# VECTOR-CLI Quick Start for macOS and Linux
+# MINIONS-CLI Quick Start for macOS and Linux
 
 This guide uses a standard shell such as Terminal, iTerm, bash, or zsh.
 
@@ -15,10 +15,10 @@ node --version
 npm --version
 ```
 
-## 2. Install VECTOR-CLI
+## 2. Install MINIONS-CLI
 
 ```bash
-npm install -g @gitlawb/vector-cli
+npm install -g @gitlawb/minions-cli
 ```
 
 ## 3. Pick One Provider
@@ -32,7 +32,7 @@ export CLAUDE_CODE_USE_OPENAI=1
 export OPENAI_API_KEY=sk-your-key-here
 export OPENAI_MODEL=gpt-4o
 
-vector-cli
+minions-cli
 ```
 
 ### Option B: DeepSeek
@@ -43,7 +43,7 @@ export OPENAI_API_KEY=sk-your-key-here
 export OPENAI_BASE_URL=https://api.deepseek.com/v1
 export OPENAI_MODEL=deepseek-chat
 
-vector-cli
+minions-cli
 ```
 
 ### Option C: Ollama
@@ -61,7 +61,7 @@ export CLAUDE_CODE_USE_OPENAI=1
 export OPENAI_BASE_URL=http://localhost:11434/v1
 export OPENAI_MODEL=llama3.1:8b
 
-vector-cli
+minions-cli
 ```
 
 No API key is needed for Ollama local models.
@@ -86,19 +86,19 @@ export OPENAI_BASE_URL=http://localhost:1234/v1
 export OPENAI_MODEL=your-model-name
 # export OPENAI_API_KEY=lmstudio  # optional: some users need a dummy key
 
-vector-cli
+minions-cli
 ```
 
 Replace `your-model-name` with the model name shown in LM Studio.
 
 No API key is needed for LM Studio local models (but uncomment the `OPENAI_API_KEY` line if you hit auth errors).
 
-## 4. If `vector-cli` Is Not Found
+## 4. If `minions-cli` Is Not Found
 
 Close the terminal, open a new one, and try again:
 
 ```bash
-vector-cli
+minions-cli
 ```
 
 ## 5. If Your Provider Fails
@@ -124,16 +124,16 @@ Check the basics:
 - make sure a model is loaded in LM Studio
 - make sure the model name matches what you set in `OPENAI_MODEL`
 
-## 6. Updating VECTOR-CLI
+## 6. Updating MINIONS-CLI
 
 ```bash
-npm install -g @gitlawb/vector-cli@latest
+npm install -g @gitlawb/minions-cli@latest
 ```
 
-## 7. Uninstalling VECTOR-CLI
+## 7. Uninstalling MINIONS-CLI
 
 ```bash
-npm uninstall -g @gitlawb/vector-cli
+npm uninstall -g @gitlawb/minions-cli
 ```
 
 ## Need Advanced Setup?

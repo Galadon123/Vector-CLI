@@ -2,16 +2,17 @@
 
 import { existsSync } from 'fs'
 import { join, dirname } from 'path'
-import { fileURLToPath } from 'url'
+import { fileURLToPath, pathToFileURL } from 'url'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const projectDir = join(__dirname, '..')
 const distPath = join(projectDir, 'dist', 'cli.mjs')
+const scriptsDir = join(projectDir, 'scripts')
 
 // ── Check if the built CLI exists ───────────────────────────────────
 if (!existsSync(distPath)) {
   console.error(`
-  vector-cli: dist/cli.mjs not found.
+  minions-cli: dist/cli.mjs not found.
 
   Build first:
     bun run build
@@ -22,15 +23,15 @@ if (!existsSync(distPath)) {
   process.exit(1)
 }
 
-// ── Handle `vector-cli config` ──────────────────────────────────────
+// ── Handle `minions-cli config` ──────────────────────────────────────
 if (process.argv[2] === 'config') {
   const configScript = join(projectDir, 'scripts', 'config.sh')
   if (existsSync(configScript)) {
     const { spawnSync } = await import('child_process')
-    const result = spawnSync('bash', [configScript], { stdio: 'inherit' })
+    const result = spawnSync('bash', ['config.sh'], { stdio: 'inherit', cwd: scriptsDir })
     process.exit(result.status ?? 0)
   } else {
-    console.error('  config.sh not found. Re-install vector-cli.')
+    console.error('  config.sh not found. Re-install minions-cli.')
     process.exit(1)
   }
 }
@@ -48,9 +49,9 @@ if (!hasProvider) {
   const setupScript = join(projectDir, 'scripts', 'setup.sh')
   if (existsSync(setupScript) && process.stdin.isTTY) {
     const { spawnSync } = await import('child_process')
-    const result = spawnSync('bash', [setupScript], { stdio: 'inherit' })
+    const result = spawnSync('bash', ['setup.sh'], { stdio: 'inherit', cwd: scriptsDir })
     if (result.status === 0) {
-      console.log('\n  Setup complete. Reload your shell then run vector-cli again:\n')
+      console.log('\n  Setup complete. Reload your shell then run minions-cli again:\n')
       console.log('    source ~/.bashrc   (or ~/.zshrc)\n')
     }
   } else {
@@ -58,7 +59,7 @@ if (!hasProvider) {
   No API provider configured.
 
   Run the setup wizard:
-    bash ${setupScript}
+    bash scripts/setup.sh
 
   Or set environment variables manually:
     export CLAUDE_CODE_USE_OPENAI=1
@@ -71,4 +72,4 @@ if (!hasProvider) {
 }
 
 // ── Run the CLI ─────────────────────────────────────────────────────
-await import(new URL(distPath, import.meta.url).href)
+await import(pathToFileURL(distPath).href)

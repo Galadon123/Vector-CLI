@@ -61,7 +61,7 @@ const result = await Bun.build({
     'MACRO.BUILD_TIME': JSON.stringify(new Date().toISOString()),
     'MACRO.ISSUES_EXPLAINER':
       JSON.stringify('report the issue at https://github.com/Gitlawb/openclaude/issues'),
-    'MACRO.PACKAGE_URL': JSON.stringify('vector-cli'),
+    'MACRO.PACKAGE_URL': JSON.stringify('minions-cli'),
     'MACRO.NATIVE_PACKAGE_URL': 'undefined',
   },
   plugins: [
@@ -294,4 +294,4 @@ if (!result.success) {
   process.exit(1)
 }
 
-console.log(`✓ Built vector-cli v${version} → dist/cli.mjs`)
+console.log(`✓ Built minions-cli v${version} → dist/cli.mjs`)

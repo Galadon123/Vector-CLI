@@ -1,4 +1,4 @@
-# VECTOR-CLI for Non-Technical Users
+# MINIONS-CLI for Non-Technical Users
 
 This guide is for people who want the easiest setup path.
 
@@ -6,9 +6,9 @@ You do not need to build from source. You do not need Bun. You do not need to un
 
 If you can copy and paste commands into a terminal, you can set this up.
 
-## What VECTOR-CLI Does
+## What MINIONS-CLI Does
 
-VECTOR-CLI lets you use an AI coding assistant with different model providers such as:
+MINIONS-CLI lets you use an AI coding assistant with different model providers such as:
 
 - OpenAI
 - DeepSeek
@@ -28,9 +28,9 @@ You need:
 
 ## Fastest Path
 
-1. Install VECTOR-CLI with npm
+1. Install MINIONS-CLI with npm
 2. Set 3 environment variables
-3. Run `vector-cli`
+3. Run `minions-cli`
 
 ## Choose Your Operating System
 
@@ -62,7 +62,7 @@ Choose this if:
 
 ## What Success Looks Like
 
-After you run `vector-cli`, the CLI should start and wait for your prompt.
+After you run `minions-cli`, the CLI should start and wait for your prompt.
 
 At that point, you can ask it to:
 
@@ -73,7 +73,7 @@ At that point, you can ask it to:
 
 ## Common Problems
 
-### `vector-cli` command not found
+### `minions-cli` command not found
 
 Cause:
 
@@ -83,7 +83,7 @@ Fix:
 
 1. Close the terminal
 2. Open a new terminal
-3. Run `vector-cli` again
+3. Run `minions-cli` again
 
 ### Invalid API key
 
@@ -95,7 +95,7 @@ Fix:
 
 1. Get a fresh key from your provider
 2. Paste it again carefully
-3. Re-run `vector-cli`
+3. Re-run `minions-cli`
 
 ### Ollama not working
 

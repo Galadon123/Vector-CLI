@@ -15,12 +15,12 @@ const rgb = (r: number, g: number, b: number) => `${ESC}[38;2;${r};${g};${b}m`
 
 // Big ASCII art logo with gradient coloring (ANSI Shadow style)
 const BIG_LOGO = [
-  ' ██╗   ██╗ ███████╗  ██████╗ ████████╗  ██████╗  ██████╗ ',
-  ' ██║   ██║ ██╔════╝ ██╔════╝ ╚══██╔══╝ ██╔═══██╗ ██╔══██╗',
-  ' ██║   ██║ █████╗   ██║         ██║    ██║   ██║ ██████╔╝',
-  ' ╚██╗ ██╔╝ ██╔══╝   ██║         ██║    ██║   ██║ ██╔══██╗',
-  '  ╚████╔╝  ███████╗ ╚██████╗    ██║    ╚██████╔╝ ██║  ██║',
-  '   ╚═══╝   ╚══════╝  ╚═════╝    ╚═╝     ╚═════╝  ╚═╝  ╚═╝',
+  '███╗   ███╗ ██╗ ███╗   ██╗ ██╗  ██████╗  ███╗   ██╗ ███████╗',
+  '████╗ ████║ ██║ ████╗  ██║ ██║ ██╔═══██╗ ████╗  ██║ ██╔════╝',
+  '██╔████╔██║ ██║ ██╔██╗ ██║ ██║ ██║   ██║ ██╔██╗ ██║ ███████╗',
+  '██║╚██╔╝██║ ██║ ██║╚██╗██║ ██║ ██║   ██║ ██║╚██╗██║ ╚════██║',
+  '██║ ╚═╝ ██║ ██║ ██║ ╚████║ ██║ ╚██████╔╝ ██║ ╚████║ ███████║',
+  '╚═╝     ╚═╝ ╚═╝ ╚═╝  ╚═══╝ ╚═╝  ╚═════╝  ╚═╝  ╚═══╝ ╚══════╝',
 ]
 
 const SUNSET_GRAD: RGB[] = [
@@ -136,7 +136,7 @@ export function printStartupScreen(): void {
   const sL = p.isLocal ? 'local' : 'cloud'
   out.push(boxRow(` ${rgb(...sC)}●${RESET} ${DIM}${rgb(...DIMCOL)}${sL}${RESET}    ${DIM}${rgb(...DIMCOL)}Ready — type ${RESET}${rgb(...ACCENT)}/help${RESET}${DIM}${rgb(...DIMCOL)} to begin${RESET}`, W))
   out.push(boxBot(W))
-  out.push(`  ${DIM}${rgb(...DIMCOL)}vector-cli ${RESET}${rgb(...ACCENT)}v${MACRO.DISPLAY_VERSION ?? MACRO.VERSION}${RESET}`)
+  out.push(`  ${DIM}${rgb(...DIMCOL)}minions-cli ${RESET}${rgb(...ACCENT)}v${MACRO.DISPLAY_VERSION ?? MACRO.VERSION}${RESET}`)
   out.push('')
 
   process.stdout.write(out.join('\n') + '\n')

@@ -1,6 +1,6 @@
-# VECTOR-CLI on Android (Termux)
+# MINIONS-CLI on Android (Termux)
 
-A complete guide to running VECTOR-CLI on Android using Termux + proot Ubuntu.
+A complete guide to running MINIONS-CLI on Android using Termux + proot Ubuntu.
 
 ---
 
@@ -14,7 +14,7 @@ A complete guide to running VECTOR-CLI on Android using Termux + proot Ubuntu.
 
 ## Why This Setup?
 
-VECTOR-CLI requires [Bun](https://bun.sh) to build, and Bun does not support Android natively. The workaround is running a real Ubuntu environment inside Termux via `proot-distro`, where Bun's Linux binary works correctly.
+MINIONS-CLI requires [Bun](https://bun.sh) to build, and Bun does not support Android natively. The workaround is running a real Ubuntu environment inside Termux via `proot-distro`, where Bun's Linux binary works correctly.
 
 ---
 
@@ -39,7 +39,7 @@ Verify Node.js:
 node --version  # should be v20+
 ```
 
-### Step 3 — Clone VECTOR-CLI
+### Step 3 — Clone MINIONS-CLI
 
 ```bash
 git clone https://github.com/Gitlawb/openclaude.git
@@ -74,7 +74,7 @@ bun run build
 
 You should see:
 ```
-✓ Built vector-cli v0.1.6 → dist/cli.mjs
+✓ Built minions-cli v0.1.6 → dist/cli.mjs
 ```
 
 ### Step 7 — Save env vars permanently
@@ -91,7 +91,7 @@ source ~/.bashrc
 
 Replace `your_openrouter_key_here` with your actual key from [openrouter.ai/keys](https://openrouter.ai/keys).
 
-### Step 8 — Run VECTOR-CLI
+### Step 8 — Run MINIONS-CLI
 
 ```bash
 node dist/cli.mjs
@@ -146,7 +146,7 @@ node dist/cli.mjs
 
 ## Why Not Groq or Cerebras?
 
-Both were tested and fail due to VECTOR-CLI's large system prompt (~50K tokens):
+Both were tested and fail due to MINIONS-CLI's large system prompt (~50K tokens):
 
 - **Groq free tier**: TPM limits too low (6K–12K tokens/min)
 - **Cerebras free tier**: TPM limits exceeded, even on `llama3.1-8b`
@@ -159,4 +159,4 @@ OpenRouter free models have no TPM restrictions — only 20 req/min and 200 req/
 
 - **Don't swipe Termux away** from recent apps mid-session — use the home button to minimize instead.
 - The Ubuntu environment persists between Termux sessions; your build and config are saved.
-- Run `bun run build` again only if you pull updates to the VECTOR-CLI repo.
+- Run `bun run build` again only if you pull updates to the MINIONS-CLI repo.

@@ -10,10 +10,10 @@ export const getClaudeConfigHomeDir = memoize(
     if (process.env.CLAUDE_CONFIG_DIR) {
       return process.env.CLAUDE_CONFIG_DIR.normalize('NFC')
     }
-    const newDefault = join(homedir(), '.vector-cli')
-    // Migration compatibility: if ~/.vector-cli doesn't exist yet but ~/.claude
+    const newDefault = join(homedir(), '.minions-cli')
+    // Migration compatibility: if ~/.minions-cli doesn't exist yet but ~/.claude
     // does, keep using ~/.claude so existing users don't lose their data on
-    // upgrade. New installs (neither dir exists) go straight to ~/.vector-cli.
+    // upgrade. New installs (neither dir exists) go straight to ~/.minions-cli.
     const legacyPath = join(homedir(), '.claude')
     if (!existsSync(newDefault) && existsSync(legacyPath)) {
       return legacyPath.normalize('NFC')

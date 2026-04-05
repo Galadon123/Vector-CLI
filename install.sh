@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# VECTOR-CLI installer
+# MINIONS-CLI installer
 # Usage: curl -fsSL https://raw.githubusercontent.com/Galadon123/openclaude/main/install.sh | bash
 
 set -e
@@ -13,7 +13,7 @@ DIM='\033[2m'
 NC='\033[0m'
 
 echo ""
-echo -e "${BOLD}VECTOR-CLI Installer${NC}"
+echo -e "${BOLD}MINIONS-CLI Installer${NC}"
 echo -e "${DIM}Any model. Every tool. Zero limits.${NC}"
 echo ""
 
@@ -24,18 +24,18 @@ ARCH=$(uname -m)
 case "$OS" in
   Linux)
     case "$ARCH" in
-      x86_64)  BINARY="vector-cli-linux-x64"  ;;
-      aarch64) BINARY="vector-cli-linux-arm64" ;;
+      x86_64)  BINARY="minions-cli-linux-x64"  ;;
+      aarch64) BINARY="minions-cli-linux-arm64" ;;
       *) echo -e "${RED}Unsupported architecture: $ARCH${NC}" >&2; exit 1 ;;
     esac ;;
   Darwin)
     case "$ARCH" in
-      x86_64) BINARY="vector-cli-macos-x64"   ;;
-      arm64)  BINARY="vector-cli-macos-arm64"  ;;
+      x86_64) BINARY="minions-cli-macos-x64"   ;;
+      arm64)  BINARY="minions-cli-macos-arm64"  ;;
       *) echo -e "${RED}Unsupported architecture: $ARCH${NC}" >&2; exit 1 ;;
     esac ;;
   MINGW*|MSYS*|CYGWIN*)
-    BINARY="vector-cli-windows-x64.exe" ;;
+    BINARY="minions-cli-windows-x64.exe" ;;
   *)
     echo -e "${RED}Unsupported OS: $OS${NC}" >&2
     exit 1 ;;
@@ -75,13 +75,13 @@ elif [ -w "$HOME/.local/bin" ]; then
 else
   INSTALL_DIR="/usr/local/bin"
   echo -e "  Installing to /usr/local/bin (requires sudo)..."
-  sudo mv "$TMP" "$INSTALL_DIR/vector-cli"
-  sudo chmod +x "$INSTALL_DIR/vector-cli"
+  sudo mv "$TMP" "$INSTALL_DIR/minions-cli"
+  sudo chmod +x "$INSTALL_DIR/minions-cli"
   INSTALL_DIR=""  # already done
 fi
 
 if [ -n "$INSTALL_DIR" ]; then
-  mv "$TMP" "$INSTALL_DIR/vector-cli"
+  mv "$TMP" "$INSTALL_DIR/minions-cli"
 fi
 
 # ── Ensure install dir is in PATH ────────────────────────────────────
@@ -94,15 +94,15 @@ fi
 
 if [ -n "$INSTALL_DIR" ] && ! echo "$PATH" | grep -q "$INSTALL_DIR"; then
   echo "" >> "$SHELL_RC"
-  echo "# VECTOR-CLI" >> "$SHELL_RC"
+  echo "# MINIONS-CLI" >> "$SHELL_RC"
   echo "export PATH=\"\$PATH:$INSTALL_DIR\"" >> "$SHELL_RC"
   export PATH="$PATH:$INSTALL_DIR"
 fi
 
 # ── Done ──────────────────────────────────────────────────────────────
 echo ""
-echo -e "${GREEN}${BOLD}✓ vector-cli $VERSION installed${NC}"
+echo -e "${GREEN}${BOLD}✓ minions-cli $VERSION installed${NC}"
 echo ""
-echo -e "  Run ${BOLD}vector-cli${NC} to get started."
+echo -e "  Run ${BOLD}minions-cli${NC} to get started."
 echo -e "  ${DIM}First launch will guide you through provider setup.${NC}"
 echo ""

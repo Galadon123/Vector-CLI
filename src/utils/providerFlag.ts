@@ -5,10 +5,10 @@
  * that the rest of the codebase uses for provider detection.
  *
  * Usage:
- *   vector-cli --provider openai --model gpt-4o
- *   vector-cli --provider gemini --model gemini-2.0-flash
- *   vector-cli --provider ollama --model llama3.2
- *   vector-cli --provider anthropic   (default, no-op)
+ *   minions-cli --provider openai --model gpt-4o
+ *   minions-cli --provider gemini --model gemini-2.0-flash
+ *   minions-cli --provider ollama --model llama3.2
+ *   minions-cli --provider anthropic   (default, no-op)
  */
 
 export const VALID_PROVIDERS = [

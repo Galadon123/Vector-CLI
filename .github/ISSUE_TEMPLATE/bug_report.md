@@ -1,6 +1,6 @@
 ---
 name: Bug report
-about: Report a reproducible problem in VECTOR-CLI
+about: Report a reproducible problem in MINIONS-CLI
 title: ""
 labels: ""
 assignees: ""
@@ -26,7 +26,7 @@ What happened instead?
 
 ## Environment
 
-- VECTOR-CLI version:
+- MINIONS-CLI version:
 - OS:
 - Terminal:
 - Provider:

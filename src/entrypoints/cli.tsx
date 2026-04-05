@@ -130,11 +130,11 @@ async function main(): Promise<void> {
   if (args.length === 1 && (args[0] === '--version' || args[0] === '-v' || args[0] === '-V')) {
     // MACRO.VERSION is inlined at build time
     // biome-ignore lint/suspicious/noConsole:: intentional console output
-    console.log(`${MACRO.DISPLAY_VERSION ?? MACRO.VERSION} (VECTOR-CLI)`);
+    console.log(`${MACRO.DISPLAY_VERSION ?? MACRO.VERSION} (MINIONS-CLI)`);
     return;
   }
 
-  // Fast-path for `vector-cli config`: interactive config menu
+  // Fast-path for `minions-cli config`: interactive config menu
   if (args[0] === 'config') {
     const { runConfigMenu } = await import('../utils/setupWizard.js')
     await runConfigMenu()
