@@ -1,0 +1,129 @@
+{
+  "name": "minions-cli-vscode",
+  "displayName": "MINIONS-CLI",
+  "description": "Practical VS Code companion for MINIONS-CLI with project-aware launch behavior and a real Control Center.",
+  "version": "0.1.1",
+  "publisher": "devnull-bootloader",
+  "engines": {
+    "vscode": "^1.95.0"
+  },
+  "categories": [
+    "Themes",
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished",
+    "onCommand:minions-cli.start",
+    "onCommand:minions-cli.startInWorkspaceRoot",
+    "onCommand:minions-cli.openDocs",
+    "onCommand:minions-cli.openSetupDocs",
+    "onCommand:minions-cli.openWorkspaceProfile",
+    "onCommand:minions-cli.openControlCenter",
+    "onView:minions-cli.controlCenter"
+  ],
+  "main": "./src/extension.js",
+  "files": [
+    "README.md",
+    "media/**",
+    "src/extension.js",
+    "src/presentation.js",
+    "src/state.js",
+    "themes/**"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "minions-cli.start",
+        "title": "MINIONS-CLI: Launch in Terminal",
+        "category": "MINIONS-CLI"
+      },
+      {
+        "command": "minions-cli.startInWorkspaceRoot",
+        "title": "MINIONS-CLI: Launch in Workspace Root",
+        "category": "MINIONS-CLI"
+      },
+      {
+        "command": "minions-cli.openDocs",
+        "title": "MINIONS-CLI: Open Repository",
+        "category": "MINIONS-CLI"
+      },
+      {
+        "command": "minions-cli.openSetupDocs",
+        "title": "MINIONS-CLI: Open Setup Guide",
+        "category": "MINIONS-CLI"
+      },
+      {
+        "command": "minions-cli.openWorkspaceProfile",
+        "title": "MINIONS-CLI: Open Workspace Profile",
+        "category": "MINIONS-CLI"
+      },
+      {
+        "command": "minions-cli.openControlCenter",
+        "title": "MINIONS-CLI: Open Control Center",
+        "category": "MINIONS-CLI"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "minions-cli",
+          "title": "MINIONS-CLI",
+          "icon": "media/openclaude.svg"
+        }
+      ]
+    },
+    "views": {
+      "minions-cli": [
+        {
+          "id": "minions-cli.controlCenter",
+          "name": "Control Center",
+          "type": "webview"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "MINIONS-CLI",
+      "properties": {
+        "minions-cli.launchCommand": {
+          "type": "string",
+          "default": "minions-cli",
+          "description": "Command run in the integrated terminal when launching MINIONS-CLI."
+        },
+        "minions-cli.terminalName": {
+          "type": "string",
+          "default": "MINIONS-CLI",
+          "description": "Integrated terminal tab name for MINIONS-CLI sessions."
+        },
+        "minions-cli.useOpenAIShim": {
+          "type": "boolean",
+          "default": false,
+          "description": "Optionally set CLAUDE_CODE_USE_OPENAI=1 in launched MINIONS-CLI terminals."
+        }
+      }
+    },
+    "themes": [
+      {
+        "label": "MINIONS Terminal Black",
+        "uiTheme": "vs-dark",
+        "path": "./themes/VECTOR-Terminal-Black.json"
+      }
+    ]
+  },
+  "scripts": {
+    "test": "node --test ./src/*.test.js",
+    "lint": "node -e \"for (const file of require('node:fs').readdirSync('./src')) { if (file.endsWith('.js')) { require('node:child_process').execFileSync(process.execPath, ['--check', require('node:path').join('src', file)], { stdio: 'inherit' }); } }\"",
+    "package": "npx @vscode/vsce package --no-dependencies"
+  },
+  "keywords": [
+    "minions-cli",
+    "terminal",
+    "theme",
+    "cli",
+    "llm"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Gitlawb/openclaude"
+  },
+  "license": "MIT"
+}

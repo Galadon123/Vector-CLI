@@ -1,13 +1,13 @@
 {
-  "name": "vector-cli",
+  "name": "minions-cli",
   "version": "0.1.7",
-  "description": "VECTOR-CLI — a multi-provider coding agent CLI that works with OpenAI, Gemini, DeepSeek, Ollama, and 200+ models",
+  "description": "MINIONS-CLI — a multi-provider coding agent CLI that works with OpenAI, Gemini, DeepSeek, Ollama, and 200+ models",
   "type": "module",
   "bin": {
-    "vector-cli": "./bin/vector-cli"
+    "minions-cli": "./bin/minions-cli.js"
   },
   "files": [
-    "bin/",
+    "bin/minions-cli.js",
     "dist/cli.mjs",
     "scripts/setup.sh",
     "scripts/config.sh",

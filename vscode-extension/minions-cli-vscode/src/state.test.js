@@ -76,24 +76,24 @@ test('parseProfileFile returns null when env is not an object', () => {
 
 test('resolveCommandCheckPath resolves workspace-relative executables', () => {
   assert.equal(
-    resolveCommandCheckPath('./node_modules/.bin/vector-cli', '/repo'),
-    require('node:path').resolve('/repo', './node_modules/.bin/vector-cli'),
+    resolveCommandCheckPath('./node_modules/.bin/minions-cli', '/repo'),
+    require('node:path').resolve('/repo', './node_modules/.bin/minions-cli'),
   );
 });
 
 test('resolveCommandCheckPath leaves bare commands alone', () => {
-  assert.equal(resolveCommandCheckPath('vector-cli', '/repo'), null);
+  assert.equal(resolveCommandCheckPath('minions-cli', '/repo'), null);
 });
 
 test('findCommandPath treats shell-like input as a literal executable name', t => {
-  const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'vector-cli-command-'));
+  const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'minions-cli-command-'));
   t.after(() => {
     fs.rmSync(tempDir, { recursive: true, force: true });
   });
 
   const commandName = process.platform === 'win32'
-    ? 'vector-cli & whoami'
-    : 'vector-cli && whoami';
+    ? 'minions-cli & whoami'
+    : 'minions-cli && whoami';
   const executableName = process.platform === 'win32'
     ? `${commandName}.cmd`
     : commandName;

@@ -1,6 +1,6 @@
 ---
 name: Feature request
-about: Suggest an improvement or new capability for VECTOR-CLI
+about: Suggest an improvement or new capability for MINIONS-CLI
 title: ""
 labels: ""
 assignees: ""
@@ -8,7 +8,7 @@ assignees: ""
 
 ## Summary
 
-What would you like VECTOR-CLI to do?
+What would you like MINIONS-CLI to do?
 
 ## Problem
 

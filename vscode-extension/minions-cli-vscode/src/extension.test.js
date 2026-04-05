@@ -5,18 +5,18 @@ const Module = require('node:module');
 function createStatus(overrides = {}) {
   return {
     installed: true,
-    executable: 'vector-cli',
-    launchCommand: 'vector-cli --project-aware',
-    terminalName: 'VECTOR-CLI',
+    executable: 'minions-cli',
+    launchCommand: 'minions-cli --project-aware',
+    terminalName: 'MINIONS-CLI',
     shimEnabled: false,
-    workspaceFolder: '/workspace/vector-cli/very/long/path/example-project',
+    workspaceFolder: '/workspace/minions-cli/very/long/path/example-project',
     workspaceSourceLabel: 'active editor workspace',
-    launchCwd: '/workspace/vector-cli/very/long/path/example-project',
-    launchCwdLabel: '/workspace/vector-cli/very/long/path/example-project',
+    launchCwd: '/workspace/minions-cli/very/long/path/example-project',
+    launchCwdLabel: '/workspace/minions-cli/very/long/path/example-project',
     canLaunchInWorkspaceRoot: true,
     profileStatusLabel: 'Found',
-    profileStatusHint: '/workspace/vector-cli/very/long/path/example-project/.vector-cli-profile.json',
-    workspaceProfilePath: '/workspace/vector-cli/very/long/path/example-project/.vector-cli-profile.json',
+    profileStatusHint: '/workspace/minions-cli/very/long/path/example-project/.minions-cli-profile.json',
+    workspaceProfilePath: '/workspace/minions-cli/very/long/path/example-project/.minions-cli-profile.json',
     providerState: {
       label: 'Codex',
       detail: 'gpt-5.4',
@@ -64,7 +64,7 @@ test('renderControlCenterHtml uses the VECTOR wordmark, status rail, and warm ac
   assert.match(html, /class="action-button secondary" id="launchRoot"/);
   assert.match(
     html,
-    /title="\/workspace\/vector-cli\/very\/long\/path\/example-project"[^>]*>\/workspace\/vector-cli\/very\/long\/path\/example-project<\//,
+    /title="\/workspace\/minions-cli\/very\/long\/path\/example-project"[^>]*>\/workspace\/minions-cli\/very\/long\/path\/example-project<\//,
   );
 });
 
@@ -111,16 +111,16 @@ test('resolveLaunchTargets distinguishes project-aware launch from workspace-roo
 
   assert.deepEqual(
     resolveLaunchTargets({
-      activeFilePath: '/workspace/vector-cli/src/panels/control-center.js',
-      workspacePath: '/workspace/vector-cli',
+      activeFilePath: '/workspace/minions-cli/src/panels/control-center.js',
+      workspacePath: '/workspace/minions-cli',
       workspaceSourceLabel: 'active editor workspace',
     }),
     {
-      projectAwareCwd: '/workspace/vector-cli/src/panels',
-      projectAwareCwdLabel: '/workspace/vector-cli/src/panels',
+      projectAwareCwd: '/workspace/minions-cli/src/panels',
+      projectAwareCwdLabel: '/workspace/minions-cli/src/panels',
       projectAwareSourceLabel: 'active file directory',
-      workspaceRootCwd: '/workspace/vector-cli',
-      workspaceRootCwdLabel: '/workspace/vector-cli',
+      workspaceRootCwd: '/workspace/minions-cli',
+      workspaceRootCwdLabel: '/workspace/minions-cli',
       launchActionsShareTarget: false,
       launchActionsShareTargetReason: null,
     },
@@ -132,17 +132,17 @@ test('resolveLaunchTargets anchors relative launch commands to the workspace roo
 
   assert.deepEqual(
     resolveLaunchTargets({
-      executable: './node_modules/.bin/vector-cli',
-      activeFilePath: '/workspace/vector-cli/src/panels/control-center.js',
-      workspacePath: '/workspace/vector-cli',
+      executable: './node_modules/.bin/minions-cli',
+      activeFilePath: '/workspace/minions-cli/src/panels/control-center.js',
+      workspacePath: '/workspace/minions-cli',
       workspaceSourceLabel: 'active editor workspace',
     }),
     {
-      projectAwareCwd: '/workspace/vector-cli',
-      projectAwareCwdLabel: '/workspace/vector-cli',
+      projectAwareCwd: '/workspace/minions-cli',
+      projectAwareCwdLabel: '/workspace/minions-cli',
       projectAwareSourceLabel: 'workspace root (required by relative launch command)',
-      workspaceRootCwd: '/workspace/vector-cli',
-      workspaceRootCwdLabel: '/workspace/vector-cli',
+      workspaceRootCwd: '/workspace/minions-cli',
+      workspaceRootCwdLabel: '/workspace/minions-cli',
       launchActionsShareTarget: true,
       launchActionsShareTargetReason: 'relative-launch-command',
     },
@@ -154,17 +154,17 @@ test('resolveLaunchTargets ignores active files outside the selected workspace',
 
   assert.deepEqual(
     resolveLaunchTargets({
-      executable: 'vector-cli',
+      executable: 'minions-cli',
       activeFilePath: '/tmp/notes/scratch.js',
-      workspacePath: '/workspace/vector-cli',
+      workspacePath: '/workspace/minions-cli',
       workspaceSourceLabel: 'first workspace folder',
     }),
     {
-      projectAwareCwd: '/workspace/vector-cli',
-      projectAwareCwdLabel: '/workspace/vector-cli',
+      projectAwareCwd: '/workspace/minions-cli',
+      projectAwareCwdLabel: '/workspace/minions-cli',
       projectAwareSourceLabel: 'first workspace folder',
-      workspaceRootCwd: '/workspace/vector-cli',
-      workspaceRootCwdLabel: '/workspace/vector-cli',
+      workspaceRootCwd: '/workspace/minions-cli',
+      workspaceRootCwdLabel: '/workspace/minions-cli',
       launchActionsShareTarget: true,
       launchActionsShareTargetReason: null,
     },
@@ -187,36 +187,36 @@ test('renderControlCenterHtml explains distinct launch targets when an active fi
   const { renderControlCenterHtml } = loadExtension();
   const html = renderControlCenterHtml(
     createStatus({
-      launchCwd: '/workspace/vector-cli/src/panels',
-      launchCwdLabel: '/workspace/vector-cli/src/panels',
+      launchCwd: '/workspace/minions-cli/src/panels',
+      launchCwdLabel: '/workspace/minions-cli/src/panels',
       launchCwdSourceLabel: 'active file directory',
-      workspaceRootCwd: '/workspace/vector-cli',
-      workspaceRootCwdLabel: '/workspace/vector-cli',
+      workspaceRootCwd: '/workspace/minions-cli',
+      workspaceRootCwdLabel: '/workspace/minions-cli',
     }),
     { nonce: 'test-nonce', platform: 'linux' },
   );
 
-  assert.match(html, /Starts beside the active file · \/workspace\/vector-cli\/src\/panels/);
-  assert.match(html, /Always starts at the workspace root · \/workspace\/vector-cli/);
+  assert.match(html, /Starts beside the active file · \/workspace\/minions-cli\/src\/panels/);
+  assert.match(html, /Always starts at the workspace root · \/workspace\/minions-cli/);
 });
 
 test('renderControlCenterHtml makes shared workspace-root launches explicit for relative commands', () => {
   const { renderControlCenterHtml } = loadExtension();
   const html = renderControlCenterHtml(
     createStatus({
-      launchCwd: '/workspace/vector-cli',
-      launchCwdLabel: '/workspace/vector-cli',
+      launchCwd: '/workspace/minions-cli',
+      launchCwdLabel: '/workspace/minions-cli',
       launchCwdSourceLabel: 'workspace root (required by relative launch command)',
-      workspaceRootCwd: '/workspace/vector-cli',
-      workspaceRootCwdLabel: '/workspace/vector-cli',
+      workspaceRootCwd: '/workspace/minions-cli',
+      workspaceRootCwdLabel: '/workspace/minions-cli',
       launchActionsShareTarget: true,
       launchActionsShareTargetReason: 'relative-launch-command',
     }),
     { nonce: 'test-nonce', platform: 'linux' },
   );
 
-  assert.match(html, /Project-aware launch is anchored to the workspace root by the relative command · \/workspace\/vector-cli/);
-  assert.match(html, /Same workspace-root target as Launch VECTOR-CLI because the relative command resolves from the workspace root · \/workspace\/vector-cli/);
+  assert.match(html, /Project-aware launch is anchored to the workspace root by the relative command · \/workspace\/minions-cli/);
+  assert.match(html, /Same workspace-root target as Launch MINIONS-CLI because the relative command resolves from the workspace root · \/workspace\/minions-cli/);
 });
 
 test('renderControlCenterHtml escapes hostile text and title values', () => {

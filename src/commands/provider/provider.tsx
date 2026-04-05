@@ -440,7 +440,7 @@ function ProviderChooser({
     options.push({
       label: 'Clear saved profile',
       value: 'clear',
-      description: 'Remove .vector-cli-profile.json and return to normal startup',
+      description: 'Remove .minions-cli-profile.json and return to normal startup',
     })
   }
 

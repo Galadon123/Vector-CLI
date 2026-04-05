@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# VECTOR-CLI Config Manager
-# Usage: vector-cli config
+# MINIONS-CLI Config Manager
+# Usage: minions-cli config
 
 set -e
 
@@ -193,7 +193,7 @@ change_key() {
     ollama)
       echo "  Ollama doesn't use an API key." ; return ;;
     *)
-      echo "  No provider detected — run: vector-cli config, then choose option 4." ; return ;;
+      echo "  No provider detected — run: minions-cli config, then choose option 4." ; return ;;
   esac
   echo -e "\n  ${GREEN}API key updated.${NC}"
   echo -e "  Run: ${BOLD}source $SHELL_RC${NC}"

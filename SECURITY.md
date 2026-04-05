@@ -2,7 +2,7 @@
 
 ## Supported Versions
 
-VECTOR-CLI is currently maintained on the latest `main` branch and the latest
+MINIONS-CLI is currently maintained on the latest `main` branch and the latest
 npm release only.
 
 | Version | Supported |
@@ -16,7 +16,7 @@ landed directly on `main` before a package release is published.
 
 ## Reporting a Vulnerability
 
-If you believe you have found a security vulnerability in VECTOR-CLI, please
+If you believe you have found a security vulnerability in MINIONS-CLI, please
 report it privately.
 
 Preferred reporting channel:
@@ -58,9 +58,9 @@ report.
 
 This policy applies to:
 
-- the VECTOR-CLI source code in this repository
+- the MINIONS-CLI source code in this repository
 - official release artifacts published from this repository
-- the `@gitlawb/vector-cli` npm package
+- the `@gitlawb/minions-cli` npm package
 
 This policy does not cover:
 

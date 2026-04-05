@@ -129,7 +129,7 @@ async function setupOllama(rl: readline.Interface): Promise<void> {
   console.log(`  ${GREEN}✓${RESET} Model:    ${CYAN}${model}${RESET}`)
 }
 
-// ── Config menu (for `vector-cli config`) ──────────────────────────
+// ── Config menu (for `minions-cli config`) ──────────────────────────
 
 export async function runConfigMenu(): Promise<void> {
   if (!process.stdin.isTTY) return
